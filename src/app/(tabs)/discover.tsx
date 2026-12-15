@@ -1,42 +1,118 @@
 import { useLocalSearchParams } from 'expo-router';
-import { Compass } from 'lucide-react-native';
-import { Text, View } from 'react-native';
+import { Search, X } from 'lucide-react-native';
+import { type ComponentRef, useEffect, useRef, useState } from 'react';
+import {
+  Keyboard,
+  Pressable,
+  ScrollView,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { SearchVectorIllustration } from '@/components/discover/SearchVectorIllustration';
 import { MidnightViolet } from '@/constants/theme';
-import { MEDIA_TYPE_LABELS, type MediaType } from '@/types/media';
 
-function isMediaType(value: string | undefined): value is MediaType {
-  return value === 'movie' || value === 'tv' || value === 'game';
-}
+export default function DiscoverScreen() {
+  const { focusSearch } = useLocalSearchParams<{ focusSearch?: string }>();
+  const [query, setQuery] = useState('');
+  const [isFocused, setIsFocused] = useState(false);
+  const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
 
-export default function DiscoverPlaceholderScreen() {
-  const { category, focusSearch } = useLocalSearchParams<{
-    category?: string;
-    focusSearch?: string;
-  }>();
+  useEffect(() => {
+    if (focusSearch !== 'true') {
+      return;
+    }
 
-  const selectedLabel = isMediaType(category)
-    ? MEDIA_TYPE_LABELS[category]
-    : 'All Media';
+    const timer = setTimeout(() => {
+      inputRef.current?.focus();
+    }, 120);
+
+    return () => clearTimeout(timer);
+  }, [focusSearch]);
 
   return (
-    <SafeAreaView className="flex-1 bg-background px-5" edges={['top']}>
-      <View className="flex-1 items-center justify-center">
-        <View
-          style={{ backgroundColor: MidnightViolet.accentSoft }}
-          className="mb-4 h-14 w-14 items-center justify-center rounded-2xl"
+    <SafeAreaView className="flex-1 bg-background" edges={['top']}>
+      <View className="px-4 pt-3 pb-3">
+        <Text
+          accessibilityRole="header"
+          className="text-[28px] font-bold tracking-tight text-text-primary"
         >
-          <Compass size={26} color={MidnightViolet.accent} strokeWidth={2} />
-        </View>
-
-        <Text className="text-xl font-bold text-text-primary">Discover</Text>
-        <Text className="mt-2 text-center text-sm text-text-secondary">
-          {focusSearch === 'true'
-            ? 'Search mode selected. Full search and discovery filters will be implemented here.'
-            : `Filter selected: ${selectedLabel}. Full discovery catalog will be implemented here.`}
+          Search
         </Text>
+
+        <View
+          style={{
+            backgroundColor: MidnightViolet.surface,
+            borderColor: isFocused
+              ? MidnightViolet.accent
+              : MidnightViolet.borderSubtle,
+            borderWidth: 1,
+          }}
+          className="mt-3.5 h-12 flex-row items-center rounded-2xl px-3.5"
+        >
+          <Search
+            size={19}
+            color={
+              isFocused ? MidnightViolet.accent : MidnightViolet.textMuted
+            }
+            strokeWidth={2}
+          />
+
+          <TextInput
+            ref={inputRef}
+            value={query}
+            onChangeText={setQuery}
+            onFocus={() => setIsFocused(true)}
+            onBlur={() => setIsFocused(false)}
+            placeholder="Search Movies, Tv Shows and Games"
+            placeholderTextColor={MidnightViolet.textMuted}
+            selectionColor={MidnightViolet.accent}
+            returnKeyType="search"
+            autoCapitalize="none"
+            autoCorrect={false}
+            accessibilityLabel="Search Movies, Tv Shows and Games"
+            className="ml-2.5 flex-1 text-[15px] text-text-primary"
+          />
+
+          {query.length > 0 && (
+            <Pressable
+              onPress={() => setQuery('')}
+              hitSlop={8}
+              accessibilityRole="button"
+              accessibilityLabel="Clear search"
+              className="ml-1.5 h-7 w-7 items-center justify-center rounded-full active:bg-surface-elevated"
+            >
+              <X
+                size={16}
+                color={MidnightViolet.textSecondary}
+                strokeWidth={2}
+              />
+            </Pressable>
+          )}
+        </View>
       </View>
+
+      <ScrollView
+        contentContainerStyle={{ flexGrow: 1 }}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
+        <Pressable
+          onPress={Keyboard.dismiss}
+          className="flex-1 items-center justify-center px-6 pb-10"
+        >
+          <SearchVectorIllustration size={220} />
+
+          <Text className="mt-4 text-center text-base font-semibold text-text-primary">
+            Explore your next favorite
+          </Text>
+          <Text className="mt-1.5 max-w-[260px] text-center text-sm leading-5 text-text-secondary">
+            Type a title above to search across movies, TV shows, and games.
+          </Text>
+        </Pressable>
+      </ScrollView>
     </SafeAreaView>
   );
 }
