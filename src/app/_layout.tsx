@@ -36,6 +36,12 @@ export default function RootLayout() {
           >
             <Stack.Screen name="(tabs)" />
             <Stack.Screen
+              name="library/collection"
+              options={{
+                animation: 'slide_from_right',
+              }}
+            />
+            <Stack.Screen
               name="media/[id]"
               options={{
                 animation: 'slide_from_right',
