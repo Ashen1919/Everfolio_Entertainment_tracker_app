@@ -3,7 +3,7 @@ import { memo } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
 import { MediaImage } from '@/components/media/MediaImage';
-import { MidnightViolet } from '@/constants/theme';
+import { useAppTheme } from '@/store/settingsStore';
 import type { MediaItem } from '@/types/media';
 
 interface MediaCardProps {
@@ -13,6 +13,7 @@ interface MediaCardProps {
 }
 
 function MediaCardComponent({ item, width, onPress }: MediaCardProps) {
+  const { colors } = useAppTheme();
   const posterHeight = Math.round(width * 1.5); // Strict 2:3 poster aspect ratio
 
   return (
@@ -42,11 +43,11 @@ function MediaCardComponent({ item, width, onPress }: MediaCardProps) {
           >
             <Star
               size={10}
-              color={MidnightViolet.star}
-              fill={MidnightViolet.star}
+              color={colors.star}
+              fill={colors.star}
               strokeWidth={2}
             />
-            <Text className="ml-1 text-[11px] font-semibold text-text-primary">
+            <Text className="ml-1 text-[11px] font-semibold text-[#F5F5F7]">
               {item.rating.toFixed(1)}
             </Text>
           </View>

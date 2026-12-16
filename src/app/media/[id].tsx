@@ -4,12 +4,13 @@ import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { MediaImage } from '@/components/media/MediaImage';
-import { MidnightViolet } from '@/constants/theme';
+import { useAppTheme } from '@/store/settingsStore';
 import { findMockMediaById } from '@/data/mockMedia';
 import { MEDIA_TYPE_LABELS } from '@/types/media';
 
 export default function MediaDetailsPlaceholderScreen() {
   const router = useRouter();
+  const { colors } = useAppTheme();
   const { id } = useLocalSearchParams<{ id: string }>();
 
   const item = typeof id === 'string' ? findMockMediaById(id) : undefined;
@@ -26,7 +27,7 @@ export default function MediaDetailsPlaceholderScreen() {
         >
           <ArrowLeft
             size={20}
-            color={MidnightViolet.textPrimary}
+            color={colors.textPrimary}
             strokeWidth={2}
           />
         </Pressable>
@@ -50,7 +51,7 @@ export default function MediaDetailsPlaceholderScreen() {
           <View className="mt-5 items-center">
             <View className="flex-row items-center gap-2">
               <View
-                style={{ backgroundColor: MidnightViolet.accentSoft }}
+                style={{ backgroundColor: colors.accentSoft }}
                 className="rounded-md px-2.5 py-1"
               >
                 <Text className="text-[11px] font-semibold uppercase tracking-wide text-accent">
@@ -64,8 +65,8 @@ export default function MediaDetailsPlaceholderScreen() {
                 <View className="flex-row items-center">
                   <Star
                     size={13}
-                    color={MidnightViolet.star}
-                    fill={MidnightViolet.star}
+                    color={colors.star}
+                    fill={colors.star}
                   />
                   <Text className="ml-1 text-sm font-semibold text-text-primary">
                     {item.rating.toFixed(1)}

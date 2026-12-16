@@ -4,7 +4,7 @@ import { Film, Gamepad2, Tv } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { type StyleProp, Text, View, type ViewStyle } from 'react-native';
 
-import { MidnightViolet } from '@/constants/theme';
+import { useAppTheme } from '@/store/settingsStore';
 import type { MediaType } from '@/types/media';
 
 interface MediaImageProps {
@@ -39,6 +39,7 @@ export function MediaImage({
   priority = 'normal',
   showFallbackTitle = false,
 }: MediaImageProps) {
+  const { colors } = useAppTheme();
   const [hasError, setHasError] = useState(false);
 
   useEffect(() => {
@@ -52,7 +53,7 @@ export function MediaImage({
       <View
         style={[
           {
-            backgroundColor: MidnightViolet.surface,
+            backgroundColor: colors.surface,
             overflow: 'hidden',
             alignItems: 'center',
             justifyContent: 'center',
@@ -61,14 +62,14 @@ export function MediaImage({
         ]}
       >
         <LinearGradient
-          colors={['#2A2B37', '#22232D', '#16171F']}
+          colors={colors.shimmerColors}
           style={{
             position: 'absolute',
             inset: 0,
           }}
         />
         <View className="items-center justify-center px-3">
-          <FallbackIcon size={28} color={MidnightViolet.accent} strokeWidth={1.75} />
+          <FallbackIcon size={28} color={colors.accent} strokeWidth={1.75} />
           {showFallbackTitle && title ? (
             <Text
               numberOfLines={2}
@@ -86,7 +87,7 @@ export function MediaImage({
     <View
       style={[
         {
-          backgroundColor: MidnightViolet.surface,
+          backgroundColor: colors.surface,
           overflow: 'hidden',
         },
         style,

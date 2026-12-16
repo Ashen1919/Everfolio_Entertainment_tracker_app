@@ -22,7 +22,7 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { HeroSlide } from '@/components/home/HeroSlide';
-import { MidnightViolet } from '@/constants/theme';
+import { useAppTheme } from '@/store/settingsStore';
 import type { MediaItem } from '@/types/media';
 
 interface HeroCarouselProps {
@@ -47,6 +47,11 @@ function PaginationDot({
   scrollX,
   onPress,
 }: PaginationDotProps) {
+  const { isDark, colors } = useAppTheme();
+  const inactiveDot = isDark
+    ? 'rgba(245, 245, 247, 0.28)'
+    : 'rgba(32, 32, 43, 0.22)';
+
   const animatedStyle = useAnimatedStyle(() => {
     const inputRange = [
       (index - 1) * slideWidth,
@@ -64,11 +69,7 @@ function PaginationDot({
     const backgroundColor = interpolateColor(
       scrollX.value,
       inputRange,
-      [
-        'rgba(245, 245, 247, 0.28)',
-        MidnightViolet.accent,
-        'rgba(245, 245, 247, 0.28)',
-      ]
+      [inactiveDot, colors.accent, inactiveDot]
     );
 
     return {
