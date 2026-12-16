@@ -7,13 +7,13 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        background: "#101116",
-        surface: "#22232D",
-        "surface-elevated": "#2A2B37",
-        accent: "#8B5CF6",
-        "accent-muted": "rgba(139, 92, 246, 0.16)",
-        "text-primary": "#F5F5F7",
-        "text-secondary": "#A8A8B5",
+        background: "var(--color-background)",
+        surface: "var(--color-surface)",
+        "surface-elevated": "var(--color-surface-elevated)",
+        accent: "var(--color-accent)",
+        "accent-muted": "var(--color-accent-muted)",
+        "text-primary": "var(--color-text-primary)",
+        "text-secondary": "var(--color-text-secondary)",
       },
     },
   },

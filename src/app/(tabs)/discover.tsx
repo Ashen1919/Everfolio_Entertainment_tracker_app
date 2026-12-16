@@ -12,9 +12,10 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { SearchVectorIllustration } from '@/components/discover/SearchVectorIllustration';
-import { MidnightViolet } from '@/constants/theme';
+import { useAppTheme } from '@/store/settingsStore';
 
 export default function DiscoverScreen() {
+  const { colors } = useAppTheme();
   const { focusSearch } = useLocalSearchParams<{ focusSearch?: string }>();
   const [query, setQuery] = useState('');
   const [isFocused, setIsFocused] = useState(false);
@@ -44,10 +45,10 @@ export default function DiscoverScreen() {
 
         <View
           style={{
-            backgroundColor: MidnightViolet.surface,
+            backgroundColor: colors.surface,
             borderColor: isFocused
-              ? MidnightViolet.accent
-              : MidnightViolet.borderSubtle,
+              ? colors.accent
+              : colors.borderSubtle,
             borderWidth: 1,
           }}
           className="mt-3.5 h-12 flex-row items-center rounded-2xl px-3.5"
@@ -55,7 +56,7 @@ export default function DiscoverScreen() {
           <Search
             size={19}
             color={
-              isFocused ? MidnightViolet.accent : MidnightViolet.textMuted
+              isFocused ? colors.accent : colors.textMuted
             }
             strokeWidth={2}
           />
@@ -67,8 +68,8 @@ export default function DiscoverScreen() {
             onFocus={() => setIsFocused(true)}
             onBlur={() => setIsFocused(false)}
             placeholder="Search Movies, Tv Shows and Games"
-            placeholderTextColor={MidnightViolet.textMuted}
-            selectionColor={MidnightViolet.accent}
+            placeholderTextColor={colors.textMuted}
+            selectionColor={colors.accent}
             returnKeyType="search"
             autoCapitalize="none"
             autoCorrect={false}
@@ -86,7 +87,7 @@ export default function DiscoverScreen() {
             >
               <X
                 size={16}
-                color={MidnightViolet.textSecondary}
+                color={colors.textSecondary}
                 strokeWidth={2}
               />
             </Pressable>

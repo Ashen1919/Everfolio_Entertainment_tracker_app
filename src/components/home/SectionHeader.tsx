@@ -1,7 +1,7 @@
 import { ChevronRight } from 'lucide-react-native';
 import { Pressable, Text, View } from 'react-native';
 
-import { MidnightViolet } from '@/constants/theme';
+import { useAppTheme } from '@/store/settingsStore';
 
 interface SectionHeaderProps {
   title: string;
@@ -14,6 +14,7 @@ export function SectionHeader({
   subtitle,
   onViewAllPress,
 }: SectionHeaderProps) {
+  const { colors } = useAppTheme();
   return (
     <View className="mb-3 flex-row items-end justify-between px-4">
       <View className="flex-1 pr-3">
@@ -40,7 +41,7 @@ export function SectionHeader({
           </Text>
           <ChevronRight
             size={15}
-            color={MidnightViolet.accent}
+            color={colors.accent}
             strokeWidth={2.2}
           />
         </Pressable>

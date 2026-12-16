@@ -15,7 +15,7 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { MediaImage } from '@/components/media/MediaImage';
-import { MidnightViolet } from '@/constants/theme';
+import { useAppTheme } from '@/store/settingsStore';
 import { FEATURED_BADGE_LABELS, type MediaItem } from '@/types/media';
 
 interface HeroSlideProps {
@@ -43,6 +43,7 @@ function HeroSlideComponent({
   onAddToLibrary,
   onDetailsPress,
 }: HeroSlideProps) {
+  const { isDark, colors } = useAppTheme();
   const titleProgress = useSharedValue(isActive ? 1 : 0);
   const descProgress = useSharedValue(isActive ? 1 : 0);
   const actionsProgress = useSharedValue(isActive ? 1 : 0);
@@ -146,14 +147,23 @@ function HeroSlideComponent({
         />
       </Animated.View>
 
-      {/* Cinematic dark gradient overlay */}
+      {/* Cinematic gradient overlay */}
       <LinearGradient
-        colors={[
-          'rgba(16, 17, 22, 0.16)',
-          'rgba(16, 17, 22, 0.48)',
-          'rgba(16, 17, 22, 0.90)',
-          MidnightViolet.background,
-        ]}
+        colors={
+          isDark
+            ? [
+                'rgba(16, 17, 22, 0.16)',
+                'rgba(16, 17, 22, 0.48)',
+                'rgba(16, 17, 22, 0.90)',
+                colors.background,
+              ]
+            : [
+                'rgba(247, 247, 251, 0.12)',
+                'rgba(247, 247, 251, 0.55)',
+                'rgba(247, 247, 251, 0.92)',
+                colors.background,
+              ]
+        }
         locations={[0, 0.42, 0.78, 1]}
         style={{ position: 'absolute', inset: 0 }}
         pointerEvents="none"
@@ -163,7 +173,7 @@ function HeroSlideComponent({
       <View className="flex-1 justify-end px-4 pb-10">
         <View className="mb-2.5 flex-row flex-wrap items-center gap-2">
           <View
-            style={{ backgroundColor: MidnightViolet.accentSoft }}
+            style={{ backgroundColor: colors.accentSoft }}
             className="rounded-md px-2 py-1"
           >
             <Text className="text-[10.5px] font-bold tracking-wider text-accent">
@@ -212,29 +222,27 @@ function HeroSlideComponent({
             }
             style={{
               backgroundColor: isInLibrary
-                ? MidnightViolet.surfaceElevated
-                : MidnightViolet.accent,
+                ? colors.surfaceElevated
+                : colors.accent,
             }}
             className="h-11 flex-1 flex-row items-center justify-center rounded-xl px-4 active:opacity-85"
           >
             {isInLibrary ? (
               <Check
                 size={18}
-                color={MidnightViolet.accent}
+                color={colors.accent}
                 strokeWidth={2.4}
               />
             ) : (
               <Plus
                 size={18}
-                color={MidnightViolet.textPrimary}
+                color="#FFFFFF"
                 strokeWidth={2.4}
               />
             )}
             <Text
               style={{
-                color: isInLibrary
-                  ? MidnightViolet.textPrimary
-                  : MidnightViolet.textPrimary,
+                color: isInLibrary ? colors.textPrimary : '#FFFFFF',
               }}
               className="ml-2 text-[14px] font-semibold"
             >
@@ -247,15 +255,17 @@ function HeroSlideComponent({
             accessibilityRole="button"
             accessibilityLabel={`View details for ${item.title}`}
             style={{
-              backgroundColor: 'rgba(34, 35, 45, 0.88)',
-              borderColor: MidnightViolet.borderSubtle,
+              backgroundColor: isDark
+                ? 'rgba(34, 35, 45, 0.88)'
+                : 'rgba(255, 255, 255, 0.92)',
+              borderColor: colors.borderSubtle,
               borderWidth: 1,
             }}
             className="h-11 flex-row items-center justify-center rounded-xl px-4 active:opacity-80"
           >
             <Info
               size={17}
-              color={MidnightViolet.textPrimary}
+              color={colors.textPrimary}
               strokeWidth={2}
             />
             <Text className="ml-2 text-[14px] font-semibold text-text-primary">

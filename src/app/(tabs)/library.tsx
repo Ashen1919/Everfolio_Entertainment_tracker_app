@@ -13,7 +13,7 @@ import Animated, { FadeIn } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { CollectionCard } from "@/components/library/CollectionCard";
-import { MidnightViolet } from "@/constants/theme";
+import { useAppTheme } from '@/store/settingsStore';
 import {
   getCollectionCount,
   LIBRARY_SECTIONS,
@@ -32,6 +32,7 @@ const FILTER_OPTIONS: { key: MediaFilter; label: string }[] = [
 
 export default function LibraryScreen() {
   const router = useRouter();
+  const { colors } = useAppTheme();
   const { width: screenWidth } = useWindowDimensions();
   const [showSearch, setShowSearch] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
@@ -101,7 +102,7 @@ export default function LibraryScreen() {
             accessibilityLabel="Filter library by media type"
             style={
               showFilters || mediaFilter !== "all"
-                ? { backgroundColor: MidnightViolet.accentSoft }
+                ? { backgroundColor: colors.accentSoft }
                 : undefined
             }
             className="h-9 w-9 items-center justify-center rounded-full active:bg-surface"
@@ -110,8 +111,8 @@ export default function LibraryScreen() {
               size={19}
               color={
                 showFilters || mediaFilter !== "all"
-                  ? MidnightViolet.accent
-                  : MidnightViolet.textPrimary
+                  ? colors.accent
+                  : colors.textPrimary
               }
               strokeWidth={2}
             />
@@ -124,7 +125,7 @@ export default function LibraryScreen() {
             accessibilityLabel="Search my library"
             style={
               showSearch
-                ? { backgroundColor: MidnightViolet.accentSoft }
+                ? { backgroundColor: colors.accentSoft }
                 : undefined
             }
             className="h-9 w-9 items-center justify-center rounded-full active:bg-surface"
@@ -132,7 +133,7 @@ export default function LibraryScreen() {
             <Search
               size={20}
               color={
-                showSearch ? MidnightViolet.accent : MidnightViolet.textPrimary
+                showSearch ? colors.accent : colors.textPrimary
               }
               strokeWidth={2}
             />
@@ -144,23 +145,23 @@ export default function LibraryScreen() {
         <View className="px-4 pb-2 pt-1">
           <View
             style={{
-              backgroundColor: MidnightViolet.surface,
-              borderColor: MidnightViolet.borderSubtle,
+              backgroundColor: colors.surface,
+              borderColor: colors.borderSubtle,
               borderWidth: 1,
             }}
             className="h-11 flex-row items-center rounded-xl px-3"
           >
             <Search
               size={17}
-              color={MidnightViolet.textMuted}
+              color={colors.textMuted}
               strokeWidth={2}
             />
             <TextInput
               value={searchQuery}
               onChangeText={setSearchQuery}
               placeholder="Filter library by title..."
-              placeholderTextColor={MidnightViolet.textMuted}
-              selectionColor={MidnightViolet.accent}
+              placeholderTextColor={colors.textMuted}
+              selectionColor={colors.accent}
               autoFocus
               autoCapitalize="none"
               autoCorrect={false}
@@ -177,7 +178,7 @@ export default function LibraryScreen() {
               >
                 <X
                   size={15}
-                  color={MidnightViolet.textSecondary}
+                  color={colors.textSecondary}
                   strokeWidth={2}
                 />
               </Pressable>
@@ -198,11 +199,11 @@ export default function LibraryScreen() {
                 accessibilityState={{ selected }}
                 style={{
                   backgroundColor: selected
-                    ? MidnightViolet.accentSoft
-                    : MidnightViolet.surface,
+                    ? colors.accentSoft
+                    : colors.surface,
                   borderColor: selected
-                    ? MidnightViolet.accent
-                    : MidnightViolet.borderSubtle,
+                    ? colors.accent
+                    : colors.borderSubtle,
                   borderWidth: 1,
                 }}
                 className="rounded-full px-3.5 py-1.5 active:opacity-80"
@@ -210,8 +211,8 @@ export default function LibraryScreen() {
                 <Text
                   style={{
                     color: selected
-                      ? MidnightViolet.accent
-                      : MidnightViolet.textSecondary,
+                      ? colors.accent
+                      : colors.textSecondary,
                   }}
                   className="text-[12.5px] font-semibold"
                 >
@@ -248,7 +249,7 @@ export default function LibraryScreen() {
                 key={section.id}
                 style={{
                   borderBottomWidth: isLastSection ? 0 : 1,
-                  borderBottomColor: "rgba(245, 245, 247, 0.24)",
+                  borderBottomColor: colors.borderSubtle,
                   paddingBottom: isLastSection ? 8 : 22,
                   marginBottom: isLastSection ? 0 : 22,
                 }}
@@ -259,11 +260,11 @@ export default function LibraryScreen() {
                   </Text>
 
                   <View
-                    style={{ backgroundColor: MidnightViolet.accentSoft }}
+                    style={{ backgroundColor: colors.accentSoft }}
                     className="rounded-full px-2.5 py-1"
                   >
                     <Text
-                      style={{ color: "#A78BFA" }}
+                      style={{ color: colors.accent }}
                       className="text-[11.5px] font-semibold"
                     >
                       {formattedTotal} {sectionTotal === 1 ? "item" : "items"}

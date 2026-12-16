@@ -2,7 +2,7 @@ import { ChevronRight } from 'lucide-react-native';
 import { Pressable, Text, View } from 'react-native';
 
 import { MediaImage } from '@/components/media/MediaImage';
-import { MidnightViolet } from '@/constants/theme';
+import { useAppTheme } from '@/store/settingsStore';
 import {
   type LibraryEntry,
   MEDIA_TYPE_LABELS,
@@ -20,6 +20,7 @@ export function YourNextAdventure({
   onItemPress,
   onExploreLibraryPress,
 }: YourNextAdventureProps) {
+  const { colors } = useAppTheme();
   const nextEntry = entries.find(
     (entry) => entry.status === 'to_watch' || entry.status === 'to_play'
   );
@@ -53,7 +54,7 @@ export function YourNextAdventure({
           <View>
             <View className="mb-1.5 flex-row items-center gap-2">
               <View
-                style={{ backgroundColor: MidnightViolet.accentSoft }}
+                style={{ backgroundColor: colors.accentSoft }}
                 className="rounded-md px-2 py-0.5"
               >
                 <Text className="text-[10.5px] font-semibold uppercase tracking-wide text-accent">
@@ -92,7 +93,7 @@ export function YourNextAdventure({
             </Text>
             <ChevronRight
               size={14}
-              color={MidnightViolet.accent}
+              color={colors.accent}
               strokeWidth={2.2}
             />
           </Pressable>

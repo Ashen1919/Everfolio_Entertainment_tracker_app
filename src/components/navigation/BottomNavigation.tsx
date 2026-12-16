@@ -3,7 +3,7 @@ import { Compass, House, Library, Settings } from 'lucide-react-native';
 import type { ComponentProps } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
-import { MidnightViolet } from '@/constants/theme';
+import { useAppTheme } from '@/store/settingsStore';
 
 type TabBarProps = Parameters<NonNullable<ComponentProps<typeof Tabs>['tabBar']>>[0];
 
@@ -26,13 +26,14 @@ export function BottomNavigation({
   navigateToTab,
   insets,
 }: TabBarProps) {
+  const { colors } = useAppTheme();
   const bottomPadding = Math.max(insets.bottom, 10);
 
   return (
     <View
       style={{
-        backgroundColor: '#14151C',
-        borderTopColor: MidnightViolet.borderSubtle,
+        backgroundColor: colors.navBackground,
+        borderTopColor: colors.borderSubtle,
         borderTopWidth: 1,
         paddingBottom: bottomPadding,
         paddingTop: 8,
@@ -48,8 +49,8 @@ export function BottomNavigation({
         const isFocused = state.index === index;
         const { options } = descriptors[route.key];
         const color = isFocused
-          ? MidnightViolet.accent
-          : MidnightViolet.textSecondary;
+          ? colors.accent
+          : colors.textSecondary;
         const Icon = config.Icon;
 
         const onPress = () => {

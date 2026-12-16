@@ -20,23 +20,27 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { MediaCard } from '@/components/media/MediaCard';
-import { MidnightViolet } from '@/constants/theme';
 import {
   getCollectionConfig,
   getCollectionItems,
   MOCK_LIBRARY_ENTRIES,
 } from '@/data/mockLibrary';
+import {
+  type DefaultSortOption,
+  SORT_OPTION_SHORT_LABELS,
+  useAppTheme,
+  useSettings,
+} from '@/store/settingsStore';
 import type { LibraryStatus, MediaItem, MediaType } from '@/types/media';
 
-type SortOption = 'title' | 'year' | 'rating';
-
-const SORT_LABELS: Record<SortOption, string> = {
-  title: 'A–Z',
-  year: 'Newest',
-  rating: 'Top Rated',
-};
-
-const SORT_ORDER: SortOption[] = ['title', 'year', 'rating'];
+const SORT_ORDER: DefaultSortOption[] = [
+  'recent',
+  'title_asc',
+  'title_desc',
+  'year_desc',
+  'year_asc',
+  'rating_desc',
+];
 
 const EMPTY_ICONS: Record<MediaType, typeof Clapperboard> = {
   movie: Clapperboard,
@@ -59,6 +63,7 @@ function isLibraryStatus(value: string | undefined): value is LibraryStatus {
 
 export default function LibraryCollectionScreen() {
   const router = useRouter();
+  const { colors } = useAppTheme();
   const { width: screenWidth } = useWindowDimensions();
   const { mediaType: rawMediaType, status: rawStatus } = useLocalSearchParams<{
     mediaType?: string;
@@ -72,8 +77,9 @@ export default function LibraryCollectionScreen() {
     ? rawStatus
     : 'to_watch';
 
+  const { defaultSort } = useSettings();
   const [query, setQuery] = useState('');
-  const [sortBy, setSortBy] = useState<SortOption>('title');
+  const [sortBy, setSortBy] = useState<DefaultSortOption>(defaultSort);
   const [showSearch, setShowSearch] = useState(false);
 
   const config = useMemo(
@@ -92,12 +98,23 @@ export default function LibraryCollectionScreen() {
       ? rawItems.filter((item) => item.title.toLowerCase().includes(trimmed))
       : rawItems;
 
+    if (sortBy === 'recent') {
+      // Preserve insertion order (most recently added items first when reversed)
+      return [...filtered].reverse();
+    }
+
     return [...filtered].sort((a, b) => {
-      if (sortBy === 'year') {
+      if (sortBy === 'title_desc') {
+        return b.title.localeCompare(a.title);
+      }
+      if (sortBy === 'year_desc') {
         return b.releaseYear - a.releaseYear;
       }
-      if (sortBy === 'rating') {
-        return (b.rating ?? 0) - (a.rating ?? 0);
+      if (sortBy === 'year_asc') {
+        return a.releaseYear - b.releaseYear;
+      }
+      if (sortBy === 'rating_desc') {
+        return (b.rating ?? -1) - (a.rating ?? -1);
       }
       return a.title.localeCompare(b.title);
     });
@@ -156,7 +173,7 @@ export default function LibraryCollectionScreen() {
           >
             <ArrowLeft
               size={20}
-              color={MidnightViolet.textPrimary}
+              color={colors.textPrimary}
               strokeWidth={2}
             />
           </Pressable>
@@ -170,7 +187,7 @@ export default function LibraryCollectionScreen() {
                 {title}
               </Text>
               <View
-                style={{ backgroundColor: MidnightViolet.accentSoft }}
+                style={{ backgroundColor: colors.accentSoft }}
                 className="rounded-md px-2 py-0.5"
               >
                 <Text className="text-[11px] font-semibold text-accent">
@@ -189,21 +206,21 @@ export default function LibraryCollectionScreen() {
             onPress={handleCycleSort}
             hitSlop={6}
             accessibilityRole="button"
-            accessibilityLabel={`Sort by ${SORT_LABELS[sortBy]}`}
+            accessibilityLabel={`Sort by ${SORT_OPTION_SHORT_LABELS[sortBy]}`}
             style={{
-              backgroundColor: MidnightViolet.surface,
-              borderColor: MidnightViolet.borderSubtle,
+              backgroundColor: colors.surface,
+              borderColor: colors.borderSubtle,
               borderWidth: 1,
             }}
             className="h-9 flex-row items-center gap-1.5 rounded-full px-3 active:opacity-80"
           >
             <ArrowUpDown
               size={14}
-              color={MidnightViolet.accent}
+              color={colors.accent}
               strokeWidth={2}
             />
             <Text className="text-[12px] font-semibold text-text-primary">
-              {SORT_LABELS[sortBy]}
+              {SORT_OPTION_SHORT_LABELS[sortBy]}
             </Text>
           </Pressable>
 
@@ -214,7 +231,7 @@ export default function LibraryCollectionScreen() {
             accessibilityLabel="Search collection"
             style={
               showSearch
-                ? { backgroundColor: MidnightViolet.accentSoft }
+                ? { backgroundColor: colors.accentSoft }
                 : undefined
             }
             className="h-9 w-9 items-center justify-center rounded-full active:bg-surface"
@@ -222,7 +239,7 @@ export default function LibraryCollectionScreen() {
             <Search
               size={19}
               color={
-                showSearch ? MidnightViolet.accent : MidnightViolet.textPrimary
+                showSearch ? colors.accent : colors.textPrimary
               }
               strokeWidth={2}
             />
@@ -234,23 +251,23 @@ export default function LibraryCollectionScreen() {
         <View className="px-4 pb-3">
           <View
             style={{
-              backgroundColor: MidnightViolet.surface,
-              borderColor: MidnightViolet.borderSubtle,
+              backgroundColor: colors.surface,
+              borderColor: colors.borderSubtle,
               borderWidth: 1,
             }}
             className="h-11 flex-row items-center rounded-xl px-3"
           >
             <Search
               size={17}
-              color={MidnightViolet.textMuted}
+              color={colors.textMuted}
               strokeWidth={2}
             />
             <TextInput
               value={query}
               onChangeText={setQuery}
               placeholder={`Search ${title.toLowerCase()}...`}
-              placeholderTextColor={MidnightViolet.textMuted}
-              selectionColor={MidnightViolet.accent}
+              placeholderTextColor={colors.textMuted}
+              selectionColor={colors.accent}
               autoFocus
               autoCapitalize="none"
               autoCorrect={false}
@@ -267,7 +284,7 @@ export default function LibraryCollectionScreen() {
               >
                 <X
                   size={15}
-                  color={MidnightViolet.textSecondary}
+                  color={colors.textSecondary}
                   strokeWidth={2}
                 />
               </Pressable>
@@ -294,12 +311,12 @@ export default function LibraryCollectionScreen() {
         ListEmptyComponent={
           <View className="flex-1 items-center justify-center px-6 pb-12">
             <View
-              style={{ backgroundColor: MidnightViolet.accentSoft }}
+              style={{ backgroundColor: colors.accentSoft }}
               className="mb-3.5 h-14 w-14 items-center justify-center rounded-2xl"
             >
               <EmptyIcon
                 size={26}
-                color={MidnightViolet.accent}
+                color={colors.accent}
                 strokeWidth={2}
               />
             </View>

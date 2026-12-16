@@ -2,7 +2,7 @@ import { Search } from 'lucide-react-native';
 import { Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { MidnightViolet } from '@/constants/theme';
+import { useAppTheme } from '@/store/settingsStore';
 
 interface HomeHeaderProps {
   onSearchPress: () => void;
@@ -10,6 +10,7 @@ interface HomeHeaderProps {
 
 export function HomeHeader({ onSearchPress }: HomeHeaderProps) {
   const insets = useSafeAreaInsets();
+  const { colors } = useAppTheme();
 
   return (
     <View
@@ -33,7 +34,7 @@ export function HomeHeader({ onSearchPress }: HomeHeaderProps) {
         >
           <Search
             size={21}
-            color={MidnightViolet.textPrimary}
+            color={colors.textPrimary}
             strokeWidth={2}
           />
         </Pressable>

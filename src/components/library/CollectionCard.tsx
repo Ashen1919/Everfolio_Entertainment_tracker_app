@@ -3,7 +3,7 @@ import { Clapperboard, Gamepad2, Tv } from 'lucide-react-native';
 import { memo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { MidnightViolet } from '@/constants/theme';
+import { useAppTheme } from '@/store/settingsStore';
 import type { MediaType } from '@/types/media';
 
 interface CollectionCardProps {
@@ -27,6 +27,7 @@ function CollectionCardComponent({
   count,
   onPress,
 }: CollectionCardProps) {
+  const { colors } = useAppTheme();
   const Icon = MEDIA_ICONS[mediaType];
   const formattedCount = String(count).padStart(2, '0');
 
@@ -44,8 +45,8 @@ function CollectionCardComponent({
       <View
         style={{
           width: '100%',
-          backgroundColor: '#1B1C24',
-          borderColor: 'rgba(245, 245, 247, 0.12)',
+          backgroundColor: colors.cardSurface,
+          borderColor: colors.cardBorder,
           borderWidth: 1,
           borderRadius: 16,
           padding: 14,
@@ -79,17 +80,17 @@ function CollectionCardComponent({
             borderRadius: 10,
             alignItems: 'center',
             justifyContent: 'center',
-            backgroundColor: MidnightViolet.accentSoft,
+            backgroundColor: colors.accentSoft,
             borderColor: 'rgba(167, 139, 250, 0.25)',
             borderWidth: 1,
           }}
         >
-          <Icon size={20} color="#A78BFA" strokeWidth={1.9} />
+          <Icon size={20} color={colors.accent} strokeWidth={1.9} />
         </View>
 
         <Text
           numberOfLines={1}
-          style={{ color: MidnightViolet.textPrimary }}
+          style={{ color: colors.textPrimary }}
           className="mt-1.5 text-[22px] font-bold leading-7 tracking-tight"
         >
           {formattedCount}
@@ -98,7 +99,7 @@ function CollectionCardComponent({
         <Text
           numberOfLines={1}
           ellipsizeMode="tail"
-          style={{ color: MidnightViolet.textPrimary }}
+          style={{ color: colors.textPrimary }}
           className="mt-1 text-[13.5px] font-semibold"
         >
           {mediaLabel}
@@ -107,7 +108,7 @@ function CollectionCardComponent({
         <Text
           numberOfLines={1}
           ellipsizeMode="tail"
-          style={{ color: MidnightViolet.textSecondary }}
+          style={{ color: colors.textSecondary }}
           className="mt-0.5 text-[12px]"
         >
           {statusLabel}
