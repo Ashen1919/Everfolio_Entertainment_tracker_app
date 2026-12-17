@@ -4,9 +4,10 @@ export type LibraryStatus = 'to_watch' | 'to_play' | 'in_progress' | 'completed'
 
 export interface MediaItem {
   id: string;
+  providerId?: number;
   title: string;
   mediaType: MediaType;
-  releaseYear: number;
+  releaseYear?: number;
   genres?: string[];
   description: string;
   posterUrl: string;

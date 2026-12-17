@@ -20,7 +20,11 @@ function MediaCardComponent({ item, width, onPress }: MediaCardProps) {
     <Pressable
       onPress={() => onPress(item)}
       accessibilityRole="button"
-      accessibilityLabel={`${item.title}, ${item.releaseYear}`}
+      accessibilityLabel={
+        item.releaseYear
+          ? `${item.title}, ${item.releaseYear}`
+          : item.title
+      }
       style={{ width }}
       className="active:opacity-80"
     >
@@ -63,7 +67,7 @@ function MediaCardComponent({ item, width, onPress }: MediaCardProps) {
       </Text>
 
       <Text className="mt-0.5 text-[12px] text-text-secondary">
-        {item.releaseYear}
+        {item.releaseYear ?? '—'}
       </Text>
     </Pressable>
   );

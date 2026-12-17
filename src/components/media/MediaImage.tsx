@@ -8,10 +8,11 @@ import { useAppTheme } from '@/store/settingsStore';
 import type { MediaType } from '@/types/media';
 
 interface MediaImageProps {
-  uri: string;
+  uri?: string | null;
   mediaType: MediaType;
   title?: string;
   style?: StyleProp<ViewStyle>;
+  aspectRatio?: number;
   contentFit?: ImageContentFit;
   transition?: number;
   priority?: ImageProps['priority'];
@@ -34,6 +35,7 @@ export function MediaImage({
   mediaType,
   title,
   style,
+  aspectRatio,
   contentFit = 'cover',
   transition = 250,
   priority = 'normal',
@@ -41,14 +43,20 @@ export function MediaImage({
 }: MediaImageProps) {
   const { colors } = useAppTheme();
   const [hasError, setHasError] = useState(false);
+  const [isLoading, setIsLoading] = useState(Boolean(uri));
+
+  const trimmedUri = uri?.trim() ?? '';
+  const isValidUri =
+    trimmedUri.startsWith('https://') || trimmedUri.startsWith('http://');
 
   useEffect(() => {
     setHasError(false);
-  }, [uri]);
+    setIsLoading(isValidUri);
+  }, [trimmedUri, isValidUri]);
 
   const FallbackIcon = getFallbackIcon(mediaType);
 
-  if (hasError || !uri) {
+  if (hasError || !isValidUri) {
     return (
       <View
         style={[
@@ -58,6 +66,7 @@ export function MediaImage({
             alignItems: 'center',
             justifyContent: 'center',
           },
+          aspectRatio !== undefined ? { aspectRatio } : undefined,
           style,
         ]}
       >
@@ -90,17 +99,31 @@ export function MediaImage({
           backgroundColor: colors.surface,
           overflow: 'hidden',
         },
+        aspectRatio !== undefined ? { aspectRatio } : undefined,
         style,
       ]}
     >
+      {isLoading ? (
+        <LinearGradient
+          colors={colors.shimmerColors}
+          style={{
+            position: 'absolute',
+            inset: 0,
+          }}
+        />
+      ) : null}
       <Image
-        source={{ uri }}
+        source={{ uri: trimmedUri }}
         style={{ width: '100%', height: '100%' }}
         contentFit={contentFit}
         transition={transition}
         cachePolicy="memory-disk"
         priority={priority}
-        onError={() => setHasError(true)}
+        onLoad={() => setIsLoading(false)}
+        onError={() => {
+          setIsLoading(false);
+          setHasError(true);
+        }}
       />
     </View>
   );

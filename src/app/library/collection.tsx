@@ -23,8 +23,8 @@ import { MediaCard } from '@/components/media/MediaCard';
 import {
   getCollectionConfig,
   getCollectionItems,
-  MOCK_LIBRARY_ENTRIES,
-} from '@/data/mockLibrary';
+} from '@/constants/librarySections';
+import { useLibrary } from '@/store/libraryStore';
 import {
   type DefaultSortOption,
   SORT_OPTION_SHORT_LABELS,
@@ -78,6 +78,7 @@ export default function LibraryCollectionScreen() {
     : 'to_watch';
 
   const { defaultSort } = useSettings();
+  const { entries: libraryEntries } = useLibrary();
   const [query, setQuery] = useState('');
   const [sortBy, setSortBy] = useState<DefaultSortOption>(defaultSort);
   const [showSearch, setShowSearch] = useState(false);
@@ -88,8 +89,8 @@ export default function LibraryCollectionScreen() {
   );
 
   const rawItems = useMemo(
-    () => getCollectionItems(MOCK_LIBRARY_ENTRIES, mediaType, status),
-    [mediaType, status]
+    () => getCollectionItems(libraryEntries, mediaType, status),
+    [libraryEntries, mediaType, status]
   );
 
   const items = useMemo(() => {
@@ -108,10 +109,10 @@ export default function LibraryCollectionScreen() {
         return b.title.localeCompare(a.title);
       }
       if (sortBy === 'year_desc') {
-        return b.releaseYear - a.releaseYear;
+        return (b.releaseYear ?? 0) - (a.releaseYear ?? 0);
       }
       if (sortBy === 'year_asc') {
-        return a.releaseYear - b.releaseYear;
+        return (a.releaseYear ?? 0) - (b.releaseYear ?? 0);
       }
       if (sortBy === 'rating_desc') {
         return (b.rating ?? -1) - (a.rating ?? -1);

@@ -1,5 +1,6 @@
 import '../../global.css';
 
+import { QueryClientProvider } from '@tanstack/react-query';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
@@ -9,6 +10,8 @@ import { Platform } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { queryClient } from '@/hooks/queries/queryClient';
+import { hydrateLibrary } from '@/store/libraryStore';
 import { hydrateSettings, useAppTheme } from '@/store/settingsStore';
 
 export default function RootLayout() {
@@ -16,6 +19,7 @@ export default function RootLayout() {
 
   useEffect(() => {
     hydrateSettings();
+    hydrateLibrary();
   }, []);
 
   useEffect(() => {
@@ -55,62 +59,64 @@ export default function RootLayout() {
   }, [isDark, colors]);
 
   return (
-    <GestureHandlerRootView
-      style={[themeVars, { flex: 1, backgroundColor: colors.background }]}
-    >
-      <SafeAreaProvider>
-        <ThemeProvider value={navigationTheme}>
-          <StatusBar style={isDark ? 'light' : 'dark'} />
-          <Stack
-            screenOptions={{
-              headerShown: false,
-              contentStyle: { backgroundColor: colors.background },
-            }}
-          >
-            <Stack.Screen name="(tabs)" />
-            <Stack.Screen
-              name="library/collection"
-              options={{
-                animation: 'slide_from_right',
+    <QueryClientProvider client={queryClient}>
+      <GestureHandlerRootView
+        style={[themeVars, { flex: 1, backgroundColor: colors.background }]}
+      >
+        <SafeAreaProvider>
+          <ThemeProvider value={navigationTheme}>
+            <StatusBar style={isDark ? 'light' : 'dark'} />
+            <Stack
+              screenOptions={{
+                headerShown: false,
+                contentStyle: { backgroundColor: colors.background },
               }}
-            />
-            <Stack.Screen
-              name="media/[id]"
-              options={{
-                animation: 'slide_from_right',
-              }}
-            />
-            <Stack.Screen
-              name="settings/appearance"
-              options={{ animation: 'slide_from_right' }}
-            />
-            <Stack.Screen
-              name="settings/sorting"
-              options={{ animation: 'slide_from_right' }}
-            />
-            <Stack.Screen
-              name="settings/storage"
-              options={{ animation: 'slide_from_right' }}
-            />
-            <Stack.Screen
-              name="settings/backup"
-              options={{ animation: 'slide_from_right' }}
-            />
-            <Stack.Screen
-              name="settings/about"
-              options={{ animation: 'slide_from_right' }}
-            />
-            <Stack.Screen
-              name="settings/privacy"
-              options={{ animation: 'slide_from_right' }}
-            />
-            <Stack.Screen
-              name="settings/licenses"
-              options={{ animation: 'slide_from_right' }}
-            />
-          </Stack>
-        </ThemeProvider>
-      </SafeAreaProvider>
-    </GestureHandlerRootView>
+            >
+              <Stack.Screen name="(tabs)" />
+              <Stack.Screen
+                name="library/collection"
+                options={{
+                  animation: 'slide_from_right',
+                }}
+              />
+              <Stack.Screen
+                name="media/[id]"
+                options={{
+                  animation: 'slide_from_right',
+                }}
+              />
+              <Stack.Screen
+                name="settings/appearance"
+                options={{ animation: 'slide_from_right' }}
+              />
+              <Stack.Screen
+                name="settings/sorting"
+                options={{ animation: 'slide_from_right' }}
+              />
+              <Stack.Screen
+                name="settings/storage"
+                options={{ animation: 'slide_from_right' }}
+              />
+              <Stack.Screen
+                name="settings/backup"
+                options={{ animation: 'slide_from_right' }}
+              />
+              <Stack.Screen
+                name="settings/about"
+                options={{ animation: 'slide_from_right' }}
+              />
+              <Stack.Screen
+                name="settings/privacy"
+                options={{ animation: 'slide_from_right' }}
+              />
+              <Stack.Screen
+                name="settings/licenses"
+                options={{ animation: 'slide_from_right' }}
+              />
+            </Stack>
+          </ThemeProvider>
+        </SafeAreaProvider>
+      </GestureHandlerRootView>
+    </QueryClientProvider>
   );
 }

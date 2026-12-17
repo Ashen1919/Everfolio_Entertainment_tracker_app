@@ -13,12 +13,12 @@ import Animated, { FadeIn } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { CollectionCard } from "@/components/library/CollectionCard";
-import { useAppTheme } from '@/store/settingsStore';
 import {
   getCollectionCount,
   LIBRARY_SECTIONS,
-  MOCK_LIBRARY_ENTRIES,
-} from "@/data/mockLibrary";
+} from "@/constants/librarySections";
+import { useLibrary } from "@/store/libraryStore";
+import { useAppTheme } from '@/store/settingsStore';
 import type { LibraryStatus, MediaType } from "@/types/media";
 
 type MediaFilter = "all" | MediaType;
@@ -33,6 +33,7 @@ const FILTER_OPTIONS: { key: MediaFilter; label: string }[] = [
 export default function LibraryScreen() {
   const router = useRouter();
   const { colors } = useAppTheme();
+  const { entries: libraryEntries } = useLibrary();
   const { width: screenWidth } = useWindowDimensions();
   const [showSearch, setShowSearch] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
@@ -44,7 +45,7 @@ export default function LibraryScreen() {
 
   const filteredEntries = useMemo(() => {
     const trimmed = searchQuery.trim().toLowerCase();
-    return MOCK_LIBRARY_ENTRIES.filter((entry) => {
+    return libraryEntries.filter((entry) => {
       const matchesType =
         mediaFilter === "all" || entry.item.mediaType === mediaFilter;
       if (!matchesType) {
@@ -55,7 +56,7 @@ export default function LibraryScreen() {
       }
       return entry.item.title.toLowerCase().includes(trimmed);
     });
-  }, [mediaFilter, searchQuery]);
+  }, [libraryEntries, mediaFilter, searchQuery]);
 
   const handleToggleSearch = useCallback(() => {
     setShowSearch((prev) => {
