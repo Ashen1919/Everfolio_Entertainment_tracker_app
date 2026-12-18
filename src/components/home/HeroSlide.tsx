@@ -125,9 +125,12 @@ function HeroSlideComponent({
     opacity: actionsProgress.value,
   }));
 
-  const metadataText = [item.releaseYear, ...(item.genres?.slice(0, 2) ?? [])].join(
-    '  •  '
-  );
+  const metadataText = [
+    item.releaseYear,
+    ...(item.genres?.slice(0, 2) ?? []),
+  ]
+    .filter(Boolean)
+    .join('  •  ');
 
   return (
     <View

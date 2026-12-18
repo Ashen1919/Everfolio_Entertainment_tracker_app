@@ -17,6 +17,21 @@ export const API_BASE_URL = normalizeBaseUrl(
 
 export const API_ENDPOINTS = {
   health: '/health',
+  movies: {
+    trending: '/api/movies/trending',
+    search: '/api/movies/search',
+    details: (id: number | string) => `/api/movies/${encodeURIComponent(String(id))}`,
+  },
+  tv: {
+    trending: '/api/tv/trending',
+    search: '/api/tv/search',
+    details: (id: number | string) => `/api/tv/${encodeURIComponent(String(id))}`,
+  },
+  games: {
+    trending: '/api/games/trending',
+    search: '/api/games/search',
+    details: (id: number | string) => `/api/games/${encodeURIComponent(String(id))}`,
+  },
 } as const;
 
 /**
